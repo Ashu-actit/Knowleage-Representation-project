@@ -1,0 +1,350 @@
+@prefix : <http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject> .
+
+<http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#AdmittedTo
+:AdmittedTo rdf:type owl:ObjectProperty ;
+            owl:inverseOf :admitspatient ;
+            rdfs:domain :Patient ;
+            rdfs:range :Hospital .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#DiagnosedWith
+:DiagnosedWith rdf:type owl:ObjectProperty ;
+               rdfs:domain :Diagnosis ;
+               rdfs:range :Disease .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Giveadmision
+:Giveadmision rdf:type owl:ObjectProperty ;
+              rdfs:domain :Admission ;
+              rdfs:range :Patient .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#HasDiagnosis
+:HasDiagnosis rdf:type owl:ObjectProperty ;
+              rdfs:domain :Patient ;
+              rdfs:range :Diagnosis .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#HasMedicalRecord
+:HasMedicalRecord rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Patient ;
+                  rdfs:range :MedicalRecord .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#IS_appointment
+:IS_appointment rdf:type owl:ObjectProperty ;
+                rdfs:domain :Patient ;
+                rdfs:range :Appointment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#PartOfRecord
+:PartOfRecord rdf:type owl:ObjectProperty ,
+                       owl:TransitiveProperty ;
+              rdfs:domain :Diagnosis ;
+              rdfs:range :MedicalRecord .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#PrescribedMedication
+:PrescribedMedication rdf:type owl:ObjectProperty ;
+                      rdfs:domain :Doctor ;
+                      rdfs:range :Medication .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#ReceivesTreatment
+:ReceivesTreatment rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Patient ;
+                   rdfs:range :Treatment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Treats
+:Treats rdf:type owl:ObjectProperty ;
+        rdfs:domain :Doctor ;
+        rdfs:range :Patient .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#admitspatient
+:admitspatient rdf:type owl:ObjectProperty ;
+               rdfs:domain :Hospital ;
+               rdfs:range :Patient .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Age
+:Age rdf:type owl:DatatypeProperty ;
+     rdfs:subPropertyOf :Patient ;
+     rdfs:domain :Person ;
+     rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Appointment
+:Appointment rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Diagnosis
+:Diagnosis rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Doctor
+:Doctor rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#FullName
+:FullName rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf :Patient ;
+          rdfs:domain :Person ;
+          rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Gender
+:Gender rdf:type owl:DatatypeProperty ;
+        rdfs:subPropertyOf :Patient ;
+        rdfs:domain :Patient ;
+        rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#LicenseNumber
+:LicenseNumber rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf :Doctor ;
+               rdf:type owl:FunctionalProperty ;
+               rdfs:domain :Doctor ;
+               rdfs:range xsd:integer .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Medication
+:Medication rdf:type owl:DatatypeProperty .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Patient
+:Patient rdf:type owl:DatatypeProperty ;
+         rdfs:domain [ rdf:type owl:Restriction ;
+                       owl:onProperty :Patient ;
+                       owl:someValuesFrom owl:rational
+                     ] .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#PatientID
+:PatientID rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf :Patient ;
+           rdf:type owl:FunctionalProperty ;
+           rdfs:domain :Patient ;
+           rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Specialization
+:Specialization rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf :Doctor ;
+                rdfs:domain :Doctor ;
+                rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#appointmentDate
+:appointmentDate rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf :Appointment ;
+                 rdfs:domain :Appointment ;
+                 rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#diagnosisDate
+:diagnosisDate rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf :Diagnosis ;
+               rdfs:domain :Diagnosis ;
+               rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#hasDosage
+:hasDosage rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf :Medication ;
+           rdfs:domain :Medication ;
+           rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Admission
+:Admission rdf:type owl:Class ;
+           rdfs:subClassOf :ClinicalEvent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Appointment
+:Appointment rdf:type owl:Class ;
+             rdfs:subClassOf :ClinicalEvent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#ChronicDisease
+:ChronicDisease rdf:type owl:Class ;
+                rdfs:subClassOf :Disease .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#ClinicalEvent
+:ClinicalEvent rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Diagnosis
+:Diagnosis rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Disease
+:Disease rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Doctor
+:Doctor rdf:type owl:Class ;
+        rdfs:subClassOf :Person ;
+        owl:disjointWith :Patient .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Hospital
+:Hospital rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#InfectiousDisease
+:InfectiousDisease rdf:type owl:Class ;
+                   rdfs:subClassOf :Disease .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#MedicalRecord
+:MedicalRecord rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Medication
+:Medication rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#MedicationTreatment
+:MedicationTreatment rdf:type owl:Class ;
+                     rdfs:subClassOf :Treatment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Nurse
+:Nurse rdf:type owl:Class ;
+       rdfs:subClassOf :Person .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Patient
+:Patient rdf:type owl:Class ;
+         rdfs:subClassOf :Person .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Person
+:Person rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Surgery
+:Surgery rdf:type owl:Class ;
+         rdfs:subClassOf :ClinicalEvent .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#SurgicalProcedure
+:SurgicalProcedure rdf:type owl:Class ;
+                   rdfs:subClassOf :Treatment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Therapy
+:Therapy rdf:type owl:Class ;
+         rdfs:subClassOf :Treatment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Treatment
+:Treatment rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Abebe
+:Abebe rdf:type owl:NamedIndividual ,
+                :Patient ;
+       :AdmittedTo :BorgoRoma_Hospital ;
+       :HasDiagnosis :Diagnosis_1 ;
+       :Age 26 ;
+       :FullName "Abebe Abera" ;
+       :Gender "Male" ;
+       :PatientID "P0001" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#BorgoRoma_Hospital
+:BorgoRoma_Hospital rdf:type owl:NamedIndividual ,
+                             :Hospital .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Diagnosis_1
+:Diagnosis_1 rdf:type owl:NamedIndividual ,
+                      :Diagnosis .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Hypertension
+:Hypertension rdf:type owl:NamedIndividual ,
+                       :ChronicDisease .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Lawra
+:Lawra rdf:type owl:NamedIndividual ,
+                :Nurse ;
+       :FullName "Lawra Anderson" ;
+       :Gender "Female" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Leonardo
+:Leonardo rdf:type owl:NamedIndividual ,
+                   :Appointment .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Lisinopril
+:Lisinopril rdf:type owl:NamedIndividual ,
+                     :Medication ;
+            :hasDosage "250mg" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Maria
+:Maria rdf:type owl:NamedIndividual ,
+                :Patient ;
+       :ReceivesTreatment :Renal_Denervation ;
+       :Age 35 ;
+       :FullName "Maria Antonio" ;
+       :PatientID "P0002" .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Renal_Denervation
+:Renal_Denervation rdf:type owl:NamedIndividual ,
+                            :SurgicalProcedure .
+
+
+###  http://www.semanticweb.org/user/ontologies/2026/1/HealthCareProject#Samrawit
+:Samrawit rdf:type owl:NamedIndividual ,
+                   :Doctor ;
+          :PrescribedMedication :Lisinopril ;
+          :Treats :Abebe ;
+          :FullName "Samrawit Belay" ;
+          :LicenseNumber 0001 ;
+          :Specialization "ENDOCRINOLOGIST" .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+:Doctor rdfs:comment "The person treates and care patient" .
+
+
+:Patient rdfs:comment "An individual receiving medical care." .
+
+
+###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi
